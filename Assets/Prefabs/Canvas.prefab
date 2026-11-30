@@ -9238,7 +9238,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3539413437232709832}
-  - component: {fileID: 615860009935021416}
   - component: {fileID: 5115561928550776367}
   m_Layer: 0
   m_Name: DayGroupInfinite
@@ -9273,25 +9272,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -700, y: -290}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &615860009935021416
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6137370553838599877}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4bcc01fa7a4c8b479336e8107c44a55, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowDay
-  showDayEndGroup: {fileID: 5115561928550776367}
-  nextDayButton: {fileID: 8408569439000305743}
-  day: {fileID: 6178083294046035163}
-  satisfied: {fileID: 2183746807510854951}
-  meh: {fileID: 3431291952804577025}
-  unsatisfied: {fileID: 0}
-  gameManager: {fileID: 0}
 --- !u!225 &5115561928550776367
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -15500,6 +15480,10 @@ MonoBehaviour:
   meh: {fileID: 8933189247975482873}
   unsatisfied: {fileID: 958166282142242922}
   gameManager: {fileID: 0}
+  showDayEndGroupI: {fileID: 5115561928550776367}
+  scoreText: {fileID: 8395313270891104021}
+  satisfiedI: {fileID: 2183746807510854951}
+  mehI: {fileID: 3431291952804577025}
 --- !u!225 &6776969371740340964
 CanvasGroup:
   m_ObjectHideFlags: 0

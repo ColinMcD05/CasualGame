@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 public class ShowDay : MonoBehaviour
@@ -14,6 +15,13 @@ public class ShowDay : MonoBehaviour
     [SerializeField] TextMeshProUGUI unsatisfied;
 
     [SerializeField] GameManager gameManager;
+
+    [Header("Infinite Info")]
+    [SerializeField] CanvasGroup showDayEndGroupI;
+
+    [SerializeField] TextMeshProUGUI scoreText;
+    [SerializeField] TextMeshProUGUI satisfiedI;
+    [SerializeField] TextMeshProUGUI mehI;
 
     public void Awake()
     {
@@ -43,10 +51,25 @@ public class ShowDay : MonoBehaviour
         meh.text = $"Ok: {mehAmount}";
     }
 
+    public void DisplayDayEndI(int satisfiedAmount, int mehAmount, int score)
+    {
+        showDayEndGroupI.alpha = 1;
+        showDayEndGroupI.blocksRaycasts = true;
+        showDayEndGroupI.interactable = true;
+
+        scoreText.text = $"{score}";
+        satisfiedI.text = $"Happy: {satisfiedAmount}";
+        mehI.text = $"Ok: {mehAmount}";
+    }
+
     public void HideDay()
     {
         showDayEndGroup.alpha = 0;
         showDayEndGroup.blocksRaycasts = false;
         showDayEndGroup.interactable = false;
+
+        showDayEndGroupI.alpha = 0;
+        showDayEndGroupI.blocksRaycasts = false;
+        showDayEndGroupI.interactable = false;
     }
 }

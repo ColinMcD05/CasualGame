@@ -23055,6 +23055,14 @@ PrefabInstance:
       propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8408569439000305743, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 564474520}
+    - target: {fileID: 8408569439000305743, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RetryDay
+      objectReference: {fileID: 0}
     - target: {fileID: 8682687808181378611, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

@@ -245,6 +245,11 @@ public class DayInfo
         this.neededStars = neededStars;
     }
 
+    public string GetID()
+    {
+        return dayID;
+    }
+
     public int GetDay()
     {
         return day;
