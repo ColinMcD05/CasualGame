@@ -43,6 +43,11 @@ public class DayManager : MonoBehaviour
             customerAmount = dayInfo.GetCustomerAmount();
         }
         customersManager.StartDay(customerAmount);
+
+        if(customerAmount == -1)
+        {
+            GameObject.FindFirstObjectByType<Inventory>().InfiniteStart();
+        }
     }
 
     public void StartNewDay()

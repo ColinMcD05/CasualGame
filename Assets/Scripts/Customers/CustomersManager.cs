@@ -40,7 +40,7 @@ public class CustomersManager : MonoBehaviour
     List<int> indexArray = new List<int>();
 
     bool isInfinite = false;
-
+    bool canSpawn = true;
     public void Awake()
     {
         showOrders = GameObject.FindObjectsByType<ShowOrders>(FindObjectsSortMode.None);
@@ -180,6 +180,9 @@ public class CustomersManager : MonoBehaviour
 
     public void AddNewCustomer()
     {
+        if (!canSpawn)
+            return;
+
         if (isInfinite)
         {
             if (alreadyTaken.Count + needToTake.Count >= customerLimit)
@@ -270,6 +273,7 @@ public class CustomersManager : MonoBehaviour
             {
                 CancelInvoke("AddNewCustomer");
                 dayManager.FinishDayI(satisfiedCustomers, mehCustomers);
+                canSpawn = false;
             }
 
             return;

@@ -12,6 +12,9 @@ public class Inventory : MonoBehaviour
     [SerializeField] Ingredients[] initialIngredients;
     [SerializeField] int startingIngredientAmount;
 
+    [SerializeField] Ingredients[] allIngredients;
+    [SerializeField] int infiniteStartingAmount = 2;
+
     public void Awake()
     {
         if(ingredients.Count <= 0)
@@ -71,5 +74,18 @@ public class Inventory : MonoBehaviour
             return 0;
 
         return ingredients[ingredient];
+    }
+
+    public void InfiniteStart()
+    {
+        ingredients.Clear();
+
+        if (infiniteStartingAmount <= 0)
+            infiniteStartingAmount = 2;
+
+        foreach (Ingredients ingredient in allIngredients)
+        {
+            ingredients.Add(ingredient, infiniteStartingAmount);
+        }
     }
 }

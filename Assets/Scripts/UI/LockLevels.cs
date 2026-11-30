@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 public class LockLevels : MonoBehaviour
 {
-    public bool canUnlock;
     GameManager gameManager;
 
     [SerializeField] Button button;
