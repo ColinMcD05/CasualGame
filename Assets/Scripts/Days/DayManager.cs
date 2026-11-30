@@ -89,4 +89,9 @@ public class DayManager : MonoBehaviour
         dayInfo.earnedStars = starAmount;
         gameManager.SaveLevel(dayInfo);
     }
+
+    public void FinishDayI(int satisfiedAmount, int mehAmount)
+    {
+
+    }
 }

@@ -39,6 +39,8 @@ public class CustomersManager : MonoBehaviour
 
     List<int> indexArray = new List<int>();
 
+    bool isInfinite = false;
+
     public void Awake()
     {
         showOrders = GameObject.FindObjectsByType<ShowOrders>(FindObjectsSortMode.None);
@@ -53,6 +55,11 @@ public class CustomersManager : MonoBehaviour
 
     public void StartDay(int maxCustomersToday)
     {
+        if (maxCustomersToday == -1)
+        {
+            isInfinite = true;
+        }
+        
         this.maxCustomersToday = maxCustomersToday;
 
         satisfiedCustomers = 0;
@@ -173,9 +180,8 @@ public class CustomersManager : MonoBehaviour
 
     public void AddNewCustomer()
     {
-        if (satisfiedCustomers + unsatisfiedCustomers + mehCustomers + alreadyTaken.Count + needToTake.Count < maxCustomersToday)
+        if (isInfinite)
         {
-
             if (alreadyTaken.Count + needToTake.Count >= customerLimit)
             {
                 Invoke("AddNewCustomer", 5);
@@ -184,22 +190,11 @@ public class CustomersManager : MonoBehaviour
 
             GameObject newCustomer = null;
 
-            if ((satisfiedCustomers + unsatisfiedCustomers + mehCustomers + alreadyTaken.Count + needToTake.Count + 1) % maxCustomersToday == 0 && dayManager.GetCurrentDay() == 5)
-            {
-                int randomIndex = Random.Range(0, customerPrefabs.Length);
-                newCustomer = Instantiate(bossPrefab, orderPositions[needToTake.Count]);
-                newCustomer.transform.position = orderPositions[needToTake.Count].position;
+            int randomIndex = Random.Range(0, customerPrefabs.Length);
+            newCustomer = Instantiate(customerPrefabs[randomIndex], orderPositions[needToTake.Count]);
+            newCustomer.transform.position = orderPositions[needToTake.Count].position;
 
-                newCustomer.GetComponent<CustomerOrder>().SetOrder(true);
-            }
-            else
-            {
-                int randomIndex = Random.Range(0, customerPrefabs.Length);
-                newCustomer = Instantiate(customerPrefabs[randomIndex], orderPositions[needToTake.Count]);
-                newCustomer.transform.position = orderPositions[needToTake.Count].position;
-
-                newCustomer.GetComponent<CustomerOrder>().SetOrder();
-            }
+            newCustomer.GetComponent<CustomerOrder>().SetOrder();
 
             newCustomerSource.PlayOneShot(newCustomerClip);
 
@@ -207,6 +202,44 @@ public class CustomersManager : MonoBehaviour
             Destroy(newCustomer.GetComponent<CustomerVisuals>().PlayPoof(), 2);
 
             Invoke("AddNewCustomer", Random.Range(10, 15));
+        }
+        else
+        {
+            if (satisfiedCustomers + unsatisfiedCustomers + mehCustomers + alreadyTaken.Count + needToTake.Count < maxCustomersToday)
+            {
+
+                if (alreadyTaken.Count + needToTake.Count >= customerLimit)
+                {
+                    Invoke("AddNewCustomer", 5);
+                    return;
+                }
+
+                GameObject newCustomer = null;
+
+                if ((satisfiedCustomers + unsatisfiedCustomers + mehCustomers + alreadyTaken.Count + needToTake.Count + 1) % maxCustomersToday == 0 && dayManager.GetCurrentDay() == 5)
+                {
+                    int randomIndex = Random.Range(0, customerPrefabs.Length);
+                    newCustomer = Instantiate(bossPrefab, orderPositions[needToTake.Count]);
+                    newCustomer.transform.position = orderPositions[needToTake.Count].position;
+
+                    newCustomer.GetComponent<CustomerOrder>().SetOrder(true);
+                }
+                else
+                {
+                    int randomIndex = Random.Range(0, customerPrefabs.Length);
+                    newCustomer = Instantiate(customerPrefabs[randomIndex], orderPositions[needToTake.Count]);
+                    newCustomer.transform.position = orderPositions[needToTake.Count].position;
+
+                    newCustomer.GetComponent<CustomerOrder>().SetOrder();
+                }
+
+                newCustomerSource.PlayOneShot(newCustomerClip);
+
+                needToTake.Add(newCustomer.GetComponent<CustomerOrder>());
+                Destroy(newCustomer.GetComponent<CustomerVisuals>().PlayPoof(), 2);
+
+                Invoke("AddNewCustomer", Random.Range(10, 15));
+            }
         }
     }
 
@@ -231,6 +264,17 @@ public class CustomersManager : MonoBehaviour
 
     public void CheckDayEnd()
     {
+        if (isInfinite)
+        {
+            if(unsatisfiedCustomers >= 3 || madCustomers >= 10)
+            {
+                CancelInvoke("AddNewCustomer");
+                dayManager.FinishDayI(satisfiedCustomers, mehCustomers);
+            }
+
+            return;
+        }
+
         if(satisfiedCustomers + unsatisfiedCustomers + mehCustomers >= maxCustomersToday)
         {
             dayManager.FinishDay(satisfiedCustomers, unsatisfiedCustomers, mehCustomers, CalculateStars());

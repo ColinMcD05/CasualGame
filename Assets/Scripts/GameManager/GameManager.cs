@@ -45,15 +45,32 @@ public class GameManager : MonoBehaviour
 
         DayInfo prevDay = null;
 
-        foreach(DayInfo day in days.days)
+        for(int i = 0; i < days.days.Count; i++)
         {
+            DayInfo day = days.days[i];
+
             if (day.unlocked)
             {
                 prevDay = day;
                 continue;
             }
 
-            if(totalStars >= day.GetNeededStars() && (prevDay.completed || day.GetDay() == 1))
+            if(day.GetNeededStars() == -1)
+            {
+                for (int j = i; days.days[j].GetDay() != 1; j--)
+                {
+                    if (!days.days[j-1].GetCompleted())
+                    {
+                        break;
+                    }
+
+                    if (days.days[j-1].GetDay() == 1)
+                    {
+                        days.days[i].Unlock();
+                    }
+                }
+            }
+            else if(totalStars >= day.GetNeededStars() && (prevDay.completed || day.GetDay() == 1))
             {
                 day.Unlock();
                 prevDay = day;
@@ -247,6 +264,11 @@ public class DayInfo
     {
         unlocked = true;
     }
+
+    public bool GetCompleted()
+    {
+        return completed;
+    }
 }
 
 [System.Serializable]
@@ -268,17 +290,19 @@ public class Days
             new DayInfo("1-3", 3, 7, 0),
             new DayInfo("1-4", 4, 8, 0),
             new DayInfo("1-5", 5, 9, 0),
+            new DayInfo("1-I", -1, -1, -1),
             new DayInfo("2-1", 1, 6, 8),
             new DayInfo("2-2", 2, 7, 10),
             new DayInfo("2-3", 3, 8, 12),
             new DayInfo("2-4", 4, 9, 14),
             new DayInfo("2-5", 5, 10, 16),
+            new DayInfo("2-Infinite", -2, -1, -1),
             new DayInfo("3-1", 1, 7, 18),
             new DayInfo("3-2", 2, 8, 20),
             new DayInfo("3-3", 3, 9, 22),
             new DayInfo("3-4", 4, 10, 24),
-            new DayInfo("3-5", 5, 11, 26)//,
-            //new DayInfo("Infinite", -1, -1)
+            new DayInfo("3-5", 5, 11, 26),
+            new DayInfo("1-Infinite", -3, -1, -1)
         };
 
         days[0].Unlock();
