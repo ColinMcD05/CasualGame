@@ -8901,7 +8901,7 @@ MonoBehaviour:
   - {fileID: 116090171}
   customerPrefabs:
   - {fileID: 6627989370010781066, guid: 476f5ad0f04da1f479f27cfc2692e7a7, type: 3}
-  bossPrefab: {fileID: 3149795306523558028, guid: fca2a41227377ae40b6f5f82e4e61db1, type: 3}
+  bossPrefab: {fileID: 282622313253403103, guid: be401341499778d41af798b049b7dc7c, type: 3}
   newCustomerClip: {fileID: 8300000, guid: aff000be4558c47428949d337405e1be, type: 3}
   takeOrder: {fileID: 8300000, guid: dd25c58d72212934898ed89857ff1a8f, type: 3}
   baseThreeStars: 0.75

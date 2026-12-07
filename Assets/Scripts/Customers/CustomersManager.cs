@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -71,6 +72,8 @@ public class CustomersManager : MonoBehaviour
         Invoke("AddNewCustomer", 1.2f);
 
         maxPoints = maxCustomersToday * 3;
+
+        this.maxCustomersToday = 3;
     }
 
     public void TakeOrder(bool first = false)
@@ -198,11 +201,22 @@ public class CustomersManager : MonoBehaviour
 
             GameObject newCustomer = null;
 
-            int randomIndex = Random.Range(0, customerPrefabs.Length);
-            newCustomer = Instantiate(customerPrefabs[randomIndex], orderPositions[needToTake.Count]);
-            newCustomer.transform.position = orderPositions[needToTake.Count].position;
+            if ((satisfiedCustomers + unsatisfiedCustomers + mehCustomers + madCustomers) % Random.Range(5, 8) == 0)
+            {
+                newCustomer = Instantiate(bossPrefab, orderPositions[needToTake.Count]);
+                newCustomer.transform.position = orderPositions[needToTake.Count].position;
 
-            newCustomer.GetComponent<CustomerOrder>().SetOrder();
+                newCustomer.GetComponent<CustomerOrder>().SetOrder(true);
+            }
+
+            else
+            {
+                int randomIndex = Random.Range(0, customerPrefabs.Length);
+                newCustomer = Instantiate(customerPrefabs[randomIndex], orderPositions[needToTake.Count]);
+                newCustomer.transform.position = orderPositions[needToTake.Count].position;
+
+                newCustomer.GetComponent<CustomerOrder>().SetOrder();
+            }
 
             newCustomerSource.PlayOneShot(newCustomerClip);
 

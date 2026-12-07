@@ -1,13 +1,14 @@
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 
 public class PauseFunctions : MonoBehaviour
 {
     [SerializeField] Toggle musicToggle, sfxToggle;
 
     [SerializeField] AudioMixer musicMixer, sfxMixer;
+
+    [SerializeField] CanvasGroup canvasGroup;
 
     bool musicToggled, sfxToggled;
 
@@ -23,7 +24,7 @@ public class PauseFunctions : MonoBehaviour
         musicToggled = gameManager.musicPlaying;
 
         musicToggle.SetIsOnWithoutNotify(musicToggled);
-        if(!musicToggle.isOn)
+        if (!musicToggle.isOn)
         {
             musicMixer.SetFloat("Volume", -80);
         }
@@ -77,5 +78,19 @@ public class PauseFunctions : MonoBehaviour
         {
             sfxMixer.SetFloat("Volume", 0);
         }
+    }
+
+    public void HowToPlay()
+    {
+        canvasGroup.alpha = 1;
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.interactable = true;
+    }
+
+    public void BackToPause()
+    {
+        canvasGroup.alpha = 0;
+        canvasGroup.blocksRaycasts = false;
+        canvasGroup.interactable = false;
     }
 }
