@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class CustomerOrder : MonoBehaviour
@@ -12,6 +13,7 @@ public class CustomerOrder : MonoBehaviour
 	[SerializeField] Sprite goodSprite, badSprite, mehSprite;
 	[SerializeField] AudioClip correctOrderGiven, incorrectOrderGiven;
     private AudioSource giveOrderSource;
+	[SerializeField] AudioMixerGroup mixerGroup;
 
 	[SerializeField] CustomerVisuals visuals;
 	[SerializeField] float ehTime = 30, madTime = 60;
@@ -31,6 +33,7 @@ public class CustomerOrder : MonoBehaviour
 		menu = GameObject.FindFirstObjectByType<Menu>();
 
 		giveOrderSource = gameObject.AddComponent<AudioSource>();
+		giveOrderSource.outputAudioMixerGroup = mixerGroup;
     }
 
 	public float GetSeconds()

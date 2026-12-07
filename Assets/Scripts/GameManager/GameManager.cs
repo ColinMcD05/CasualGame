@@ -40,7 +40,10 @@ public class GameManager : MonoBehaviour
 
         foreach (DayInfo day in days.days)
         {
-            totalStars += day.earnedStars;
+            if (day.GetDay() > 0)
+            {
+                totalStars += day.earnedStars;
+            }
         }
 
         DayInfo prevDay = null;
@@ -94,7 +97,7 @@ public class GameManager : MonoBehaviour
 
     public bool GetIsUnlocked(int index)
     {
-        return days.days[index].unlocked;
+        return days.days[index - 1].unlocked;
     }
 
     public void DayCompleted()
@@ -104,8 +107,18 @@ public class GameManager : MonoBehaviour
 
     public void SetCurrentDay(int restaurant, int day)
     {
-        currentIndex = (restaurant - 1) * 5 + day - 1;
+        currentIndex = (restaurant - 1) * 6 + day - 1;
         currentDay = days.days[currentIndex];
+    }
+
+    public int GetHighScore(int index)
+    {
+        return days.days[index].earnedStars;
+    }
+
+    public void SetHighScore(int index, int newHighScore)
+    {
+        days.days[index].earnedStars = newHighScore;
     }
 
     public void NextDay()
@@ -243,6 +256,11 @@ public class DayInfo
         this.day = day;
         this.customerAmount = customerAmount;
         this.neededStars = neededStars;
+    }
+
+    public string GetID()
+    {
+        return dayID;
     }
 
     public int GetDay()

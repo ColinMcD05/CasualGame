@@ -16,6 +16,7 @@ public class DayManager : MonoBehaviour
     [SerializeField] Sprite fullStarSprite, noStarSprite;
 
     [SerializeField] Image[] images;
+
     public void Start()
     {
         gameManager = GameObject.FindFirstObjectByType<GameManager>();
@@ -31,9 +32,6 @@ public class DayManager : MonoBehaviour
     {
         Time.timeScale = 1;
 
-        dayText.enabled = true;
-        dayText.text = $"Day: {currentDay}";
-
         Invoke("ResetUI", 1.5f);
 
         int customerAmount = 5;
@@ -44,10 +42,22 @@ public class DayManager : MonoBehaviour
         }
         customersManager.StartDay(customerAmount);
 
+        print(dayInfo.GetID());
+
         if(customerAmount == -1)
         {
             GameObject.FindFirstObjectByType<Inventory>().InfiniteStart();
+
+
+            print("Hello");
+            dayText.text = $"Day: Infinite";
         }
+        else
+        {
+            dayText.text = $"Day: {currentDay}";
+        }
+
+        dayText.enabled = true;
     }
 
     public void StartNewDay()
@@ -97,6 +107,16 @@ public class DayManager : MonoBehaviour
 
     public void FinishDayI(int satisfiedAmount, int mehAmount)
     {
+        int score = satisfiedAmount * 5 + mehAmount * 2;
 
+        showDay.DisplayDayEndI(satisfiedAmount, mehAmount, score, dayInfo.GetDay());
+
+        gameManager.DayCompleted();
+    }
+
+    public void RetryDay()
+    {
+        showDay.HideDay();
+        DayStarted();
     }
 }
