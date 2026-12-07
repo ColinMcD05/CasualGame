@@ -26,6 +26,16 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    public void Start()
+    {
+        Invoke("ResetIngredients", 0.1f);
+    }
+
+    private void ResetIngredients()
+    {
+        OnInventoryChange?.Invoke();
+    }
+
     public void AddIngredient(Ingredients ingredient, int amount)
     {
         if (!ingredients.ContainsKey(ingredient))

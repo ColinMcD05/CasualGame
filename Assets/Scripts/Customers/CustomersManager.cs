@@ -59,7 +59,9 @@ public class CustomersManager : MonoBehaviour
         {
             isInfinite = true;
         }
-        
+
+        canSpawn = true;
+
         this.maxCustomersToday = maxCustomersToday;
 
         satisfiedCustomers = 0;
@@ -146,6 +148,9 @@ public class CustomersManager : MonoBehaviour
     //Remove customer
     void RemoveCustomer()
     {
+        if (alreadyTaken.Count <= 0)
+            return;
+
         GameObject remove = alreadyTaken[indexArray[0]].gameObject;
         Destroy(remove.GetComponent<CustomerVisuals>().PlayPoof(), 2);
         alreadyTaken.RemoveAt(indexArray[0]);
@@ -274,6 +279,30 @@ public class CustomersManager : MonoBehaviour
                 CancelInvoke("AddNewCustomer");
                 dayManager.FinishDayI(satisfiedCustomers, mehCustomers);
                 canSpawn = false;
+
+               while(alreadyTaken.Count > 0)
+                {
+                    if (alreadyTaken[0] != null)
+                    {
+                        Destroy(alreadyTaken[0].gameObject);
+                    }
+
+                    alreadyTaken.RemoveAt(0);
+
+                }
+                alreadyTaken.Clear();
+
+                while(needToTake.Count > 0)
+                {
+                    if (needToTake[0] != null)
+                    {
+                        Destroy(needToTake[0].gameObject);
+                    }
+
+                    needToTake.RemoveAt(0);
+                }
+
+                needToTake.Clear();
             }
 
             return;
