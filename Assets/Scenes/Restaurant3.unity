@@ -24186,7 +24186,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1029451460184568826, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 10.499992
+      value: 23.5
       objectReference: {fileID: 0}
     - target: {fileID: 1062150536360161209, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
       propertyPath: m_AnchorMax.y
@@ -24442,7 +24442,7 @@ PrefabInstance:
       objectReference: {fileID: 564474518}
     - target: {fileID: 7878926262838883121, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 4
+      value: 14.454002
       objectReference: {fileID: 0}
     - target: {fileID: 7946697872397686991, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
       propertyPath: shelves
