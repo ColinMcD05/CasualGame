@@ -201,7 +201,7 @@ public class CustomersManager : MonoBehaviour
 
             GameObject newCustomer = null;
 
-            if ((satisfiedCustomers + unsatisfiedCustomers + mehCustomers + madCustomers) % Random.Range(5, 8) == 0)
+            if ((satisfiedCustomers + unsatisfiedCustomers + mehCustomers + madCustomers + 1) % Random.Range(5, 8) == 0)
             {
                 newCustomer = Instantiate(bossPrefab, orderPositions[needToTake.Count]);
                 newCustomer.transform.position = orderPositions[needToTake.Count].position;
