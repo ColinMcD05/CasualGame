@@ -28,6 +28,8 @@ public class Inventory : MonoBehaviour
 
     public void Start()
     {
+        print("Hello");
+
         Invoke("ResetIngredients", 0.1f);
     }
 

@@ -97,7 +97,7 @@ public class GameManager : MonoBehaviour
 
     public bool GetIsUnlocked(int index)
     {
-        return days.days[index].unlocked;
+        return days.days[index - 1].unlocked;
     }
 
     public void DayCompleted()
@@ -107,7 +107,7 @@ public class GameManager : MonoBehaviour
 
     public void SetCurrentDay(int restaurant, int day)
     {
-        currentIndex = (restaurant - 1) * 5 + day - 1;
+        currentIndex = (restaurant - 1) * 6 + day - 1;
         currentDay = days.days[currentIndex];
     }
 

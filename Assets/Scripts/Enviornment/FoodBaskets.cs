@@ -8,7 +8,7 @@ public class FoodBaskets : MonoBehaviour
     Image ingredientImage;
     [SerializeField] Camera cauldronCamera;
 
-    Inventory inventory;
+    [SerializeField] Inventory inventory;
     [SerializeField] TextMeshPro numberText;
 
     void Awake()
@@ -30,7 +30,22 @@ public class FoodBaskets : MonoBehaviour
         UpdatePosition();
 
         inventory = GameObject.FindFirstObjectByType<Inventory>();
+
+        if (inventory == null)
+        {
+            print("No Inventory Awake");
+            return;
+        }
+    }
+
+    private void OnEnable()
+    {
         Inventory.OnInventoryChange += ChangeNumber;
+    }
+
+    private void OnDisable()
+    {
+        Inventory.OnInventoryChange -= ChangeNumber;
     }
 
     public void Start()
@@ -54,6 +69,12 @@ public class FoodBaskets : MonoBehaviour
 
     void ChangeNumber()
     {
+        if (inventory == null)
+        {
+            print("No Inventory");
+            return;
+        }
+
         int number = inventory.GetIngredientAmount(ingredients.GetComponent<Ingredients>());
 
         if (number <= 0)
