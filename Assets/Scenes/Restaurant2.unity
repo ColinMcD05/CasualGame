@@ -20848,6 +20848,17 @@ PrefabInstance:
       addedObject: {fileID: 1751900395}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
+--- !u!114 &1211303546 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8952384891394124029, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
+  m_PrefabInstance: {fileID: 1211303545}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3034571eb2fd37044b9ebc4c68ee2854, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ingredients
 --- !u!114 &1211303547 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8302648345357507966, guid: 9e07dea63b432354aa30face39c49db5, type: 3}
@@ -28628,6 +28639,70 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: allIngredients.Array.size
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1211303546}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1042216630}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1799858984}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1178298905}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[4]'
+      value: 
+      objectReference: {fileID: 964459025}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[5]'
+      value: 
+      objectReference: {fileID: 264415128}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[6]'
+      value: 
+      objectReference: {fileID: 601525434}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[7]'
+      value: 
+      objectReference: {fileID: 20163635}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[8]'
+      value: 
+      objectReference: {fileID: 456776563}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[9]'
+      value: 
+      objectReference: {fileID: 110078082}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[10]'
+      value: 
+      objectReference: {fileID: 1465426016}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[11]'
+      value: 
+      objectReference: {fileID: 411979364}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[12]'
+      value: 
+      objectReference: {fileID: 935725125}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[13]'
+      value: 
+      objectReference: {fileID: 471001330}
+    - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
+      propertyPath: 'allIngredients.Array.data[14]'
+      value: 
+      objectReference: {fileID: 1751900391}
     - target: {fileID: 7958333907288545163, guid: 92d66e55f06c1b94c82de69d69b3453d, type: 3}
       propertyPath: initialIngredients.Array.size
       value: 7

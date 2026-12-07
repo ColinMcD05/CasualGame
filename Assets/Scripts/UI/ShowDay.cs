@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
@@ -22,6 +23,8 @@ public class ShowDay : MonoBehaviour
     [SerializeField] TextMeshProUGUI scoreText;
     [SerializeField] TextMeshProUGUI satisfiedI;
     [SerializeField] TextMeshProUGUI mehI;
+    [SerializeField] TextMeshProUGUI highScoreText;
+    [SerializeField] TextMeshProUGUI newHighScoreText;
 
     public void Awake()
     {
@@ -51,8 +54,10 @@ public class ShowDay : MonoBehaviour
         meh.text = $"Ok: {mehAmount}";
     }
 
-    public void DisplayDayEndI(int satisfiedAmount, int mehAmount, int score)
+    public void DisplayDayEndI(int satisfiedAmount, int mehAmount, int score, int currentDay)
     {
+        newHighScoreText.enabled = false;
+
         showDayEndGroupI.alpha = 1;
         showDayEndGroupI.blocksRaycasts = true;
         showDayEndGroupI.interactable = true;
@@ -60,6 +65,16 @@ public class ShowDay : MonoBehaviour
         scoreText.text = $"{score}";
         satisfiedI.text = $"Happy: {satisfiedAmount}";
         mehI.text = $"Ok: {mehAmount}";
+
+        int highScore = gameManager.GetHighScore((currentDay * -6) - 1);
+
+        if(highScore < score)
+        {
+            gameManager.SetHighScore((currentDay * -6) - 1, score);
+            newHighScoreText.enabled = true;
+        }
+
+        highScoreText.text = $"High Score: {highScore}";
     }
 
     public void HideDay()

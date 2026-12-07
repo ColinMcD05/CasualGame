@@ -109,7 +109,7 @@ public class DayManager : MonoBehaviour
     {
         int score = satisfiedAmount * 5 + mehAmount * 2;
 
-        showDay.DisplayDayEndI(satisfiedAmount, mehAmount, score);
+        showDay.DisplayDayEndI(satisfiedAmount, mehAmount, score, dayInfo.GetDay());
 
         gameManager.DayCompleted();
     }
