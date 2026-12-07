@@ -62,6 +62,8 @@ public class ShowDay : MonoBehaviour
         showDayEndGroupI.blocksRaycasts = true;
         showDayEndGroupI.interactable = true;
 
+        day.text = $"Day: Infinite";
+
         scoreText.text = $"{score}";
         satisfiedI.text = $"Happy: {satisfiedAmount}";
         mehI.text = $"Ok: {mehAmount}";
@@ -72,9 +74,10 @@ public class ShowDay : MonoBehaviour
         {
             gameManager.SetHighScore((currentDay * -6) - 1, score);
             newHighScoreText.enabled = true;
+            highScore = score;
         }
 
-        highScoreText.text = $"High Score: {highScore}";
+        highScoreText.text = $"{highScore}";
     }
 
     public void HideDay()

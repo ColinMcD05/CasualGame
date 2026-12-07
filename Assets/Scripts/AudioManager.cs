@@ -8,6 +8,7 @@ public class AudioManager : MonoBehaviour
     public void Start()
     {
         Invoke("AssignMixers", .01f);
+        print(gameObject.name);
     }
 
     public void AssignMixers()
