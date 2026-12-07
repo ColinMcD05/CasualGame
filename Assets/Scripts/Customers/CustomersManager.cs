@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -71,6 +72,8 @@ public class CustomersManager : MonoBehaviour
         Invoke("AddNewCustomer", 1.2f);
 
         maxPoints = maxCustomersToday * 3;
+
+        this.maxCustomersToday = 3;
     }
 
     public void TakeOrder(bool first = false)
